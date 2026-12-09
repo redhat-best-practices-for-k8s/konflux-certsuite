@@ -113,16 +113,16 @@ if [[ -f "${BUNDLE_DIR}/certsuite-test-bundle.yaml" ]]; then
     IN_DISCOVERY=false
     IN_RESOURCES=false
     while IFS= read -r line; do
-      if echo "${line}" | grep -q "discoveryLabels:"; then
+      if grep -q "discoveryLabels:" <<<"${line}"; then
         IN_DISCOVERY=true
         continue
       fi
-      if ${IN_DISCOVERY} && echo "${line}" | grep -q "resources:"; then
+      if ${IN_DISCOVERY} && grep -q "resources:" <<<"${line}"; then
         IN_RESOURCES=true
         continue
       fi
       if ${IN_RESOURCES}; then
-        if echo "${line}" | grep -qE '^\s+- kind:'; then
+        if grep -qE '^\s+- kind:' <<<"${line}"; then
           KIND=$(echo "${line}" | awk '{print $NF}' | tr -d '"')
           case "${KIND}" in
             Deployment|DaemonSet|StatefulSet)
@@ -132,7 +132,7 @@ if [[ -f "${BUNDLE_DIR}/certsuite-test-bundle.yaml" ]]; then
               fail "discoveryLabels resource kind '${KIND}' is not valid. Use Deployment, DaemonSet, or StatefulSet."
               ;;
           esac
-        elif echo "${line}" | grep -qE '^[[:space:]]*[a-zA-Z]' && ! echo "${line}" | grep -qE '^\s+-'; then
+        elif grep -qE '^[[:space:]]*[a-zA-Z]' <<<"${line}" && ! grep -qE '^\s+-' <<<"${line}"; then
           IN_RESOURCES=false
           IN_DISCOVERY=false
         fi

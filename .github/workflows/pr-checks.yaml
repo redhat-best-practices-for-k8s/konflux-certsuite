@@ -39,6 +39,7 @@ jobs:
         with:
           scandir: .
           severity: warning
+          version: v0.12.0
 
   validate-test-bundles:
     name: Validate Example Test Bundles
