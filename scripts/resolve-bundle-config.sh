@@ -42,7 +42,7 @@ if [[ -z "${BUNDLE_INSTALL_MODE}" || "${BUNDLE_INSTALL_MODE}" == "null" ]]; then
   BUNDLE_INSTALL_MODE=""
   if [[ -n "${CSV_INSTALL_MODES:-}" ]]; then
     for MODE in AllNamespaces OwnNamespace SingleNamespace MultiNamespace; do
-      if echo "${CSV_INSTALL_MODES}" | grep -q "${MODE}"; then
+      if grep -q "${MODE}" <<<"${CSV_INSTALL_MODES}"; then
         BUNDLE_INSTALL_MODE="${MODE}"
         break
       fi
